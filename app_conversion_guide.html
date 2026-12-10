@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web to Mobile App Conversion Guide</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { serif: ['"Source Serif 4"', 'Georgia', 'serif'], sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
+    colors: { ink: '#14302f', teal: { 700: '#0f6b6b', 50: '#eef6f6', 100: '#d6eaea' } } } }
+}
+</script>
+<style>@media print { header { break-after: avoid; } li { break-inside: avoid; } }</style>
+</head>
+<body class="bg-white font-sans text-slate-800 antialiased">
+
+<header class="bg-ink text-white">
+  <div class="max-w-3xl mx-auto px-6 py-16">
+    <p class="text-teal-100 mb-3">Cloud-Based Hospital Appointment Booking System · 2952900</p>
+    <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">Converting the web app into a mobile app</h1>
+    <p class="mt-6 text-teal-100 leading-relaxed">A step-by-step guide using Expo (React Native) and NativeWind, which fits the React and Tailwind stack named in the report.</p>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-14">
+<ol class="space-y-8">
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">1</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Pick the conversion route</h2>
+    <p class="mt-2 leading-relaxed">Three options: a <b>PWA</b> (fastest: add a manifest and service worker), <b>Capacitor</b> (wraps your existing site in a native shell), or <b>React Native with Expo</b> (a true native app). Expo is the best fit for a project report because it matches your React and Tailwind stack and gives you a proper mobile architecture to describe.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">2</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Make the backend mobile-ready</h2>
+    <p class="mt-2 leading-relaxed">Keep the cloud database and REST API unchanged, since the app is just a new client. Use token-based authentication (JWT or Firebase Auth), enforce HTTPS/TLS, and return role information (patient, doctor, admin) so the app can show the right screens.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">3</span>
+  <div class="min-w-0">
+    <h2 class="font-serif text-xl font-semibold text-ink">Create the Expo project</h2>
+    <p class="mt-2 leading-relaxed">Create the project, then add NativeWind so you can keep using Tailwind classes, plus Expo Router for screens and secure storage for login tokens.</p>
+    <pre class="mt-3 overflow-x-auto rounded-lg bg-ink text-teal-100 p-4 text-sm"><code>npx create-expo-app hospital-booking
+cd hospital-booking
+npx expo install expo-router expo-secure-store expo-notifications
+npm install nativewind tailwindcss axios</code></pre>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">4</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Map web pages to app screens</h2>
+    <p class="mt-2 leading-relaxed">Turn each step of the workflow into a screen: Register, Login, Doctor Search, Availability (dates and slots), Confirm Booking, My Appointments (upcoming and history), and a role-restricted Staff Dashboard. Use a bottom tab bar for patients and a separate stack for staff.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">5</span>
+  <div class="min-w-0">
+    <h2 class="font-serif text-xl font-semibold text-ink">Translate the UI components</h2>
+    <p class="mt-2 leading-relaxed">Replace HTML elements with native components. Most Tailwind classes work through <code class="bg-teal-50 px-1 rounded">className</code>, but layouts use flexbox only, so swap grids and hover styles for flex and press states.</p>
+    <div class="mt-3 overflow-x-auto rounded-lg border border-teal-100">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-teal-50 text-ink"><tr><th class="p-3">Web (HTML)</th><th class="p-3">React Native</th></tr></thead>
+        <tbody class="divide-y divide-teal-100">
+          <tr><td class="p-3">div</td><td class="p-3">View</td></tr>
+          <tr><td class="p-3">p, h1–h6, span</td><td class="p-3">Text</td></tr>
+          <tr><td class="p-3">input</td><td class="p-3">TextInput</td></tr>
+          <tr><td class="p-3">button</td><td class="p-3">Pressable</td></tr>
+          <tr><td class="p-3">table, ul</td><td class="p-3">FlatList</td></tr>
+          <tr><td class="p-3">img</td><td class="p-3">Image</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">6</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Connect the API and auth flow</h2>
+    <p class="mt-2 leading-relaxed">Build one API service file with login, search doctors, get slots, book, cancel, and list appointments. Store the token in secure storage, attach it to every request, and send users back to Login when it expires. Handle loading, empty, and error states on every screen.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">7</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Add mobile-only features</h2>
+    <p class="mt-2 leading-relaxed">Use <code class="bg-teal-50 px-1 rounded">expo-notifications</code> for the appointment reminders listed in Future Enhancements, and optionally add biometric login and add-to-calendar. These are the main advantages of an app over the website, so highlight them in your report.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">8</span>
+  <div>
+    <h2 class="font-serif text-xl font-semibold text-ink">Test on real devices</h2>
+    <p class="mt-2 leading-relaxed">Run <code class="bg-teal-50 px-1 rounded">npx expo start</code> and open the app in Expo Go on your phone. Reuse the section 13 test table (registration, login, search, availability, booking, management, staff dashboard, cloud storage) as mobile test cases, and also test poor network, small screens, and both Android and iOS.</p>
+  </div>
+</li>
+
+<li class="flex gap-5">
+  <span class="shrink-0 w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-semibold">9</span>
+  <div class="min-w-0">
+    <h2 class="font-serif text-xl font-semibold text-ink">Build and publish</h2>
+    <p class="mt-2 leading-relaxed">Use EAS Build to produce an Android .aab and an iOS .ipa, or share an .apk directly for a course demo. Store publishing needs a Google Play developer account and an Apple Developer account. Because the app handles health-related data, add a privacy policy and check data protection rules such as GDPR if you operate in the UK or EU.</p>
+    <pre class="mt-3 overflow-x-auto rounded-lg bg-ink text-teal-100 p-4 text-sm"><code>npm install -g eas-cli
+eas build -p android
+eas build -p ios</code></pre>
+  </div>
+</li>
+
+</ol>
+</main>
+
+<footer class="bg-ink text-teal-100 text-center py-6 text-sm">Cloud-Based Hospital Appointment Booking System | 2952900</footer>
+</body>
+</html>
